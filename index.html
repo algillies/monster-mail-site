@@ -9,11 +9,75 @@
   h1 { font-size: 40px; margin-bottom: 8px; }
   a { color: #0a66d8; }
   @media (prefers-color-scheme: dark) { body { background: #111; color: #f2f2f7; } a { color: #4aa3ff; } }
+  /* The corner monster: purely decoration, and it holds still for people who prefer less motion. */
+  .monster { position: fixed; right: 18px; bottom: 10px; width: 120px; pointer-events: none; z-index: 10; }
+  .monster svg { width: 100%; height: auto; overflow: visible; }
+  .m-body { animation: bob 2.4s ease-in-out infinite; transform-origin: 100px 230px; }
+  .m-eyes { animation: blink 5s infinite; transform-origin: 100px 98px; }
+  .m-wave { animation: wave 1.6s ease-in-out infinite; transform-origin: 152px 150px; }
+  .m-ant-l { animation: wobble 2.4s ease-in-out infinite; transform-origin: 82px 52px; }
+  .m-ant-r { animation: wobble 2.4s ease-in-out infinite reverse; transform-origin: 118px 52px; }
+  .m-shadow { animation: shadow 2.4s ease-in-out infinite; transform-origin: 100px 246px; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-8px) scale(0.98, 1.02); } }
+  @keyframes shadow { 0%, 100% { transform: scale(1); opacity: .22; } 50% { transform: scale(.85); opacity: .14; } }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+  @keyframes wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-22deg); } }
+  @keyframes wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  /* Too narrow for a corner that's clear of the text: it waves from the end of the page instead. */
+  @media (max-width: 960px) { .monster { position: static; margin: 32px auto 0; width: 110px; } }
+  @media (prefers-reduced-motion: reduce) { .monster * { animation: none !important; } }
 </style>
 </head>
 <body>
 <h1>👾 Monster Mail</h1>
 <p>Look after a little monster that carries notes, links, photos and files to your friends, encrypted end to end.</p>
 <p><a href="privacy.html">Privacy Policy</a></p>
+<div class="monster" aria-hidden="true">
+<svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="mb" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#c3a6ff"/><stop offset=".55" stop-color="#8f6af0"/><stop offset="1" stop-color="#6a48d4"/></radialGradient>
+    <radialGradient id="mbel" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6e0f5"/></radialGradient>
+    <radialGradient id="mball" cx="35%" cy="35%" r="65%"><stop offset="0" stop-color="#ffb3c0"/><stop offset="1" stop-color="#ef6f86"/></radialGradient>
+  </defs>
+  <ellipse class="m-shadow" cx="100" cy="246" rx="58" ry="8" fill="#000"/>
+  <g class="m-body">
+    <!-- antennae -->
+    <g class="m-ant-l"><path d="M86 56 Q76 30 70 12" stroke="#5b3fc0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="69" cy="11" r="9" fill="url(#mball)"/></g>
+    <g class="m-ant-r"><path d="M114 56 Q124 30 130 12" stroke="#5b3fc0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="131" cy="11" r="9" fill="url(#mball)"/></g>
+    <!-- feet -->
+    <ellipse cx="76" cy="234" rx="24" ry="12" fill="#4b33b0"/>
+    <ellipse cx="124" cy="234" rx="24" ry="12" fill="#4b33b0"/>
+    <!-- left arm -->
+    <path d="M46 140 Q30 165 34 186" stroke="#7f5ce6" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <!-- body and belly -->
+    <ellipse cx="100" cy="140" rx="60" ry="88" fill="url(#mb)"/>
+    <ellipse cx="100" cy="185" rx="36" ry="32" fill="url(#mbel)"/>
+    <!-- bow tie -->
+    <path d="M100 162 L86 154 L86 170 Z M100 162 L114 154 L114 170 Z" fill="#45c7c0"/><circle cx="100" cy="162" r="4" fill="#2fa8a2"/>
+    <!-- waving arm with an envelope -->
+    <g class="m-wave">
+      <path d="M152 150 Q172 128 176 104" stroke="#7f5ce6" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <g transform="translate(163 74) rotate(-12)">
+        <rect width="34" height="24" rx="3" fill="#fff" stroke="#d6d0e6" stroke-width="1.5"/>
+        <path d="M1 2 L17 14 L33 2" fill="none" stroke="#c9c1dd" stroke-width="1.5"/>
+        <circle cx="17" cy="14" r="4" fill="#ef6f86"/>
+      </g>
+    </g>
+    <!-- eyebrows -->
+    <rect x="64" y="70" width="28" height="5" rx="2.5" fill="#5b3fc0"/>
+    <rect x="108" y="70" width="28" height="5" rx="2.5" fill="#5b3fc0"/>
+    <!-- eyes -->
+    <g class="m-eyes">
+      <circle cx="79" cy="98" r="17" fill="#fff"/><circle cx="121" cy="98" r="17" fill="#fff"/>
+      <circle cx="82" cy="100" r="8" fill="#2f8f95"/><circle cx="118" cy="100" r="8" fill="#2f8f95"/>
+      <circle cx="82" cy="100" r="4.2" fill="#10222a"/><circle cx="118" cy="100" r="4.2" fill="#10222a"/>
+      <circle cx="85" cy="97" r="2" fill="#fff"/><circle cx="121" cy="97" r="2" fill="#fff"/>
+    </g>
+    <!-- smile with little fangs -->
+    <path d="M86 124 Q100 140 114 124 Z" fill="#7a2230"/>
+    <path d="M90 125 L93 131 L96 125 Z M104 125 L107 131 L110 125 Z" fill="#fff"/>
+  </g>
+</svg>
+</div>
 </body>
 </html>
